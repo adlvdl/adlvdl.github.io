@@ -143,7 +143,7 @@
           <strong>Training against the credible interval (notebooks <a href="https://github.com/adlvdl/cyp_competition/blob/main/notebooks/28_interval_loss.py" target="_blank" rel="noopener">28</a> to <a href="https://github.com/adlvdl/cyp_competition/blob/main/notebooks/31b_interval_blend_check.py" target="_blank" rel="noopener">31b</a>).</strong>
           ST-RAE is zero for a prediction inside a compound's credible interval, so the matching training loss is the distance to the nearest bound, <code>relu(low − prediction) + relu(prediction − high)</code>.
           I had only ever trained on the point estimate.
-          The idea is in the reports of mokhalaf22 (<a href="https://github.com/mokhalaf22/openadmet-cyp-public/blob/main/REPORT.md" target="_blank" rel="noopener">REPORT.md</a>) and doctawho42 (<a href="https://github.com/doctawho42/CYPChallenge/blob/main/docs/method_report.md" target="_blank" rel="noopener">method report</a>), which I read on October 25, taking ideas only and no code or data.
+          The idea is in the reports of mokhalaf22 (<a href="https://github.com/mokhalaf22/openadmet-cyp-public/blob/master/REPORT.md" target="_blank" rel="noopener">REPORT.md</a>) and doctawho42 (<a href="https://github.com/doctawho42/CYPChallenge/blob/main/docs/method_report.md" target="_blank" rel="noopener">method report</a>), which I read on October 25, taking ideas only and no code or data.
           Chemprop has no such loss, so I rebuilt each compound's band inside the Chemprop subprocess from its own pIC50, with an isotonic lookup fitted to the challenge's reported bounds.
         </p>
 

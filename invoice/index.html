@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="./favicon.ico" />
+    <!-- Preload is necessary because we show these images when we disconnect from the server,
+    but at that point we cannot load these images from the server -->
+    <link rel="preload" href="./assets/gradient-yHQUC_QB.png" as="image" />
+    <link rel="preload" href="./assets/noise-60BoTA8O.png" as="image" />
+    <!-- Preload the fonts -->
+    <link rel="preload" href="./assets/Lora-VariableFont_wght-CZceb_kH.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="./assets/PTSans-Regular-Bam3NpBI.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="./assets/PTSans-Bold-C_DwAp7Z.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="./assets/FiraMono-Regular-CEsLFVD9.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="./assets/FiraMono-Medium-D5MAsWEG.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href="./assets/FiraMono-Bold-C6PDArdf.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="description" content="a marimo app" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="manifest" href="./manifest.json" />
+
+    <script data-marimo="true">
+      function __resizeIframe(obj) {
+        const scrollbarHeight = 20; // Max between windows, mac, and linux
+
+        function setHeight() {
+          // Guard against race condition where iframe isn't ready
+          if (!obj.contentWindow?.document?.documentElement) {
+            return;
+          }
+          const element = obj.contentWindow.document.documentElement;
+          // If there is no vertical scrollbar, we don't need to resize the iframe
+          if (element.scrollHeight === element.clientHeight) {
+            return;
+          }
+
+          // Create a new height that includes the scrollbar height if it's visible
+          const hasHorizontalScrollbar = element.scrollWidth > element.clientWidth;
+          const newHeight = element.scrollHeight + (hasHorizontalScrollbar ? scrollbarHeight : 0);
+
+          // Only update the height if it's different from the current height
+          if (obj.style.height !== `${newHeight}px`) {
+            obj.style.height = `${newHeight}px`;
+          }
+        }
+
+        // Resize the iframe to the height of the content and bottom scrollbar height
+        setHeight();
+
+        // Resize the iframe when the content changes
+        const resizeObserver = new ResizeObserver((_entries) => {
+          setHeight();
+        });
+        // Only observe if iframe content is ready
+        if (obj.contentWindow?.document?.body) {
+          resizeObserver.observe(obj.contentWindow.document.body);
+        }
+      }
+    </script>
+    <marimo-filename hidden>notebook.py</marimo-filename>
+    <!-- TODO(Trevor): Legacy, required by VS Code plugin. Remove when plugin is updated (see marimo/server/_templates/template.py) -->
+    <marimo-version data-version="0.26.0" hidden></marimo-version>
+    <marimo-user-config data-config="{&quot;display&quot;: {&quot;theme&quot;: &quot;light&quot;, &quot;code_editor_font_size&quot;: 14, &quot;cell_output&quot;: &quot;below&quot;, &quot;default_width&quot;: &quot;medium&quot;, &quot;dataframes&quot;: &quot;rich&quot;, &quot;default_table_page_size&quot;: 10, &quot;default_table_max_columns&quot;: 50, &quot;reference_highlighting&quot;: true, &quot;code_lens&quot;: true}, &quot;formatting&quot;: {&quot;line_length&quot;: 79, &quot;infer_types&quot;: &quot;off&quot;}, &quot;keymap&quot;: {&quot;preset&quot;: &quot;default&quot;, &quot;overrides&quot;: {}}, &quot;runtime&quot;: {&quot;auto_instantiate&quot;: false, &quot;auto_reload&quot;: &quot;off&quot;, &quot;reactive_tests&quot;: true, &quot;on_cell_change&quot;: &quot;autorun&quot;, &quot;watcher_on_save&quot;: &quot;lazy&quot;, &quot;output_max_bytes&quot;: 8000000, &quot;serve_cached_sessions_in_apps&quot;: false, &quot;std_stream_max_bytes&quot;: 1000000, &quot;pythonpath&quot;: [], &quot;default_sql_output&quot;: &quot;auto&quot;, &quot;default_auto_download&quot;: [], &quot;default_csv_encoding&quot;: &quot;utf-8&quot;, &quot;show_tracebacks&quot;: false, &quot;cache_cells&quot;: false, &quot;pin_modules&quot;: true}, &quot;save&quot;: {&quot;autosave&quot;: &quot;off&quot;, &quot;autosave_delay&quot;: 1000, &quot;format_on_save&quot;: false}, &quot;server&quot;: {&quot;host&quot;: &quot;127.0.0.1&quot;, &quot;port&quot;: null, &quot;proxy&quot;: null, &quot;base_url&quot;: &quot;&quot;, &quot;allow_origins&quot;: [], &quot;headless&quot;: false, &quot;watch&quot;: false, &quot;skew_protection&quot;: true, &quot;timeout&quot;: null, &quot;token_password&quot;: null, &quot;token_password_file&quot;: null, &quot;include_code&quot;: false, &quot;redirect_console_to_browser&quot;: false, &quot;skip_update_check&quot;: false, &quot;session_cookie_secure&quot;: false, &quot;session_cookie_partitioned&quot;: false, &quot;session_secret&quot;: null, &quot;browser&quot;: &quot;default&quot;, &quot;follow_symlink&quot;: false, &quot;disable_file_downloads&quot;: false}, &quot;package_management&quot;: {&quot;manager&quot;: &quot;pip&quot;}, &quot;language_servers&quot;: {&quot;pylsp&quot;: {&quot;enabled&quot;: false, &quot;enable_mypy&quot;: true, &quot;enable_ruff&quot;: true, &quot;enable_flake8&quot;: false, &quot;enable_pydocstyle&quot;: false, &quot;enable_pylint&quot;: false, &quot;enable_pyflakes&quot;: false}}, &quot;diagnostics&quot;: {&quot;sql_linter&quot;: true}, &quot;lint&quot;: {&quot;select&quot;: [], &quot;ignore&quot;: []}, &quot;experimental&quot;: {&quot;isolate_apps&quot;: false, &quot;debugger&quot;: false, &quot;line_timing&quot;: false, &quot;execution_type&quot;: &quot;relaxed&quot;}, &quot;snippets&quot;: {&quot;custom_paths&quot;: [], &quot;include_default_snippets&quot;: true}, &quot;datasources&quot;: {}, &quot;file_browser&quot;: null, &quot;sharing&quot;: null, &quot;venv&quot;: {&quot;path&quot;: null, &quot;writable&quot;: false}, &quot;cache&quot;: {&quot;verification&quot;: &quot;off&quot;, &quot;store&quot;: null, &quot;loader&quot;: &quot;lazy&quot;}, &quot;signing&quot;: {&quot;trusted_signers&quot;: {}, &quot;private_key_path&quot;: null}}" hidden></marimo-user-config>
+    <marimo-server-token data-token="unused" hidden></marimo-server-token>
+    <!-- /TODO -->
+    <title>invoice</title>
+    <script type="module" crossorigin src="./assets/index-Bz0PTGK3.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-BWaJ3C7D.js">
+    <link rel="modulepreload" crossorigin href="./assets/react-CaKr0epQ.js">
+    <link rel="modulepreload" crossorigin href="./assets/react-dom-D1vpmnA3.js">
+    <link rel="modulepreload" crossorigin href="./assets/compiler-runtime-9wvElW8N.js">
+    <link rel="modulepreload" crossorigin href="./assets/isArrayLikeObject-DH7ctiDt.js">
+    <link rel="modulepreload" crossorigin href="./assets/m_baseSet-DAbS0RDv.js">
+    <link rel="modulepreload" crossorigin href="./assets/objects-rLPlQ3X_.js">
+    <link rel="modulepreload" crossorigin href="./assets/useEventListener-C20Iz_A4.js">
+    <link rel="modulepreload" crossorigin href="./assets/jsx-runtime-lTuChwRC.js">
+    <link rel="modulepreload" crossorigin href="./assets/fullscreen-BFh3RA8N.js">
+    <link rel="modulepreload" crossorigin href="./assets/now-CtjbmM3c.js">
+    <link rel="modulepreload" crossorigin href="./assets/debounce-BepPU2MG.js">
+    <link rel="modulepreload" crossorigin href="./assets/session-BqIuHOII.js">
+    <link rel="modulepreload" crossorigin href="./assets/Deferred-CrTnjj37.js">
+    <link rel="modulepreload" crossorigin href="./assets/config-8BMsATQ3.js">
+    <link rel="modulepreload" crossorigin href="./assets/use-toast-B1oMBlNq.js">
+    <link rel="modulepreload" crossorigin href="./assets/clsx-DB0hHKMi.js">
+    <link rel="modulepreload" crossorigin href="./assets/cn-BKfX5HOQ.js">
+    <link rel="modulepreload" crossorigin href="./assets/dist-Bj41tEAo.js">
+    <link rel="modulepreload" crossorigin href="./assets/menu-items-WftlCX9O.js">
+    <link rel="modulepreload" crossorigin href="./assets/use-restore-focus-Bw4Kf_7p.js">
+    <link rel="modulepreload" crossorigin href="./assets/createLucideIcon-DrOsZ82w.js">
+    <link rel="modulepreload" crossorigin href="./assets/circle-DxuLh0go.js">
+    <link rel="modulepreload" crossorigin href="./assets/button-9vH6TxbD.js">
+    <link rel="modulepreload" crossorigin href="./assets/check-IdgX_tPS.js">
+    <link rel="modulepreload" crossorigin href="./assets/I18nProvider-VRzthBPr.js">
+    <link rel="modulepreload" crossorigin href="./assets/useNumberFormatter-DR41YWqt.js">
+    <link rel="modulepreload" crossorigin href="./assets/select-De22ygvN.js">
+    <link rel="modulepreload" crossorigin href="./assets/toast-BKd-k1EC.js">
+    <link rel="modulepreload" crossorigin href="./assets/tooltip-HEXc6Dw2.js">
+    <link rel="modulepreload" crossorigin href="./assets/paths-Dy0H32lC.js">
+    <link rel="modulepreload" crossorigin href="./assets/useLifecycle-BY8rdx0o.js">
+    <link rel="modulepreload" crossorigin href="./assets/toDate-BBTzZCr5.js">
+    <link rel="modulepreload" crossorigin href="./assets/database-zap-Doxb5Eic.js">
+    <link rel="modulepreload" crossorigin href="./assets/alert-dialog-CAqi94sn.js">
+    <link rel="modulepreload" crossorigin href="./assets/arrays-4uUR2vlM.js">
+    <link rel="modulepreload" crossorigin href="./assets/once-BBpw5_AD.js">
+    <link rel="modulepreload" crossorigin href="./assets/numbers-Bd_MVRmP.js">
+    <link rel="modulepreload" crossorigin href="./assets/useEvent-9NY2PKGK.js">
+    <link rel="modulepreload" crossorigin href="./assets/useDebounce-Cy1nZyqW.js">
+    <link rel="modulepreload" crossorigin href="./assets/input-8a8wH4d9.js">
+    <link rel="modulepreload" crossorigin href="./assets/requests-B0mIrY5g.js">
+    <link rel="modulepreload" crossorigin href="./assets/uuid-k9DpjH68.js">
+    <link rel="modulepreload" crossorigin href="./assets/write-secret-modal-E5FF4ZYz.js">
+    <link rel="modulepreload" crossorigin href="./assets/plus-aeAS4GoK.js">
+    <link rel="modulepreload" crossorigin href="./assets/trash-2-D7BpN5uv.js">
+    <link rel="modulepreload" crossorigin href="./assets/preload-helper-CRzLMJPS.js">
+    <link rel="modulepreload" crossorigin href="./assets/purify.es-BXhPiKO5.js">
+    <link rel="modulepreload" crossorigin href="./assets/connection-B9M8IBL7.js">
+    <link rel="modulepreload" crossorigin href="./assets/errors-CgJw--tR.js">
+    <link rel="modulepreload" crossorigin href="./assets/cjs-B2XXOp2p.js">
+    <link rel="modulepreload" crossorigin href="./assets/createReducer-CPRNMZbX.js">
+    <link rel="modulepreload" crossorigin href="./assets/dist-9uo8aAYM.js">
+    <link rel="modulepreload" crossorigin href="./assets/assertNever-BspUgErw.js">
+    <link rel="modulepreload" crossorigin href="./assets/dist-BRDTfwM_.js">
+    <link rel="modulepreload" crossorigin href="./assets/dist-C8YdlBpC.js">
+    <link rel="modulepreload" crossorigin href="./assets/dist-OYFcNAop.js">
+    <link rel="modulepreload" crossorigin href="./assets/dist-Bje8Vi4y.js">
+    <link rel="modulepreload" crossorigin href="./assets/dist-BCSYBEKQ.js">
+    <link rel="modulepreload" crossorigin href="./assets/dist-CFglPSNQ.js">
+    <link rel="modulepreload" crossorigin href="./assets/dist-EFOfG5j6.js">
+    <link rel="modulepreload" crossorigin href="./assets/stex-DunGacnT.js">
+    <link rel="modulepreload" crossorigin href="./assets/capabilities-ML2ieXdx.js">
+    <link rel="modulepreload" crossorigin href="./assets/marked.esm-BPviFSZ1.js">
+    <link rel="modulepreload" crossorigin href="./assets/lru-BNKejxTA.js">
+    <link rel="modulepreload" crossorigin href="./assets/dist-5WwcIZ_2.js">
+    <link rel="modulepreload" crossorigin href="./assets/badge-DmF4MVYo.js">
+    <link rel="modulepreload" crossorigin href="./assets/useAsyncData-DBOHsKov.js">
+    <link rel="modulepreload" crossorigin href="./assets/cells-ctKB1VsK.js">
+    <link rel="modulepreload" crossorigin href="./assets/m_baseFlatten-Fcj9_CzB.js">
+    <link rel="modulepreload" crossorigin href="./assets/m_flatRest-BUIHfcAF.js">
+    <link rel="modulepreload" crossorigin href="./assets/hasIn-BaGBDzqj.js">
+    <link rel="modulepreload" crossorigin href="./assets/config-CswxPZ-H.js">
+    <link rel="modulepreload" crossorigin href="./assets/state-DNZJCFCv.js">
+    <link rel="modulepreload" crossorigin href="./assets/reload-safe-BrMEn0Sy.js">
+    <link rel="modulepreload" crossorigin href="./assets/copy-DoSmp4Cr.js">
+    <link rel="modulepreload" crossorigin href="./assets/copy-DOSmiv_1.js">
+    <link rel="modulepreload" crossorigin href="./assets/copy-icon-2gZyR-6V.js">
+    <link rel="modulepreload" crossorigin href="./assets/ErrorBoundary-CZ6dbcr6.js">
+    <link rel="modulepreload" crossorigin href="./assets/chevron-right-DhBKN7P7.js">
+    <link rel="modulepreload" crossorigin href="./assets/dropdown-menu-Daw1s8v2.js">
+    <link rel="modulepreload" crossorigin href="./assets/html-to-image-DE731toM.js">
+    <link rel="modulepreload" crossorigin href="./assets/download-VhWHgc65.js">
+    <link rel="modulepreload" crossorigin href="./assets/switch-BdikBGMr.js">
+    <link rel="modulepreload" crossorigin href="./assets/tabs-CQHYYAuY.js">
+    <link rel="modulepreload" crossorigin href="./assets/table-C3OYYCDi.js">
+    <link rel="modulepreload" crossorigin href="./assets/chevron-left-Bt4RwxPa.js">
+    <link rel="modulepreload" crossorigin href="./assets/eye-off-McXkW3zb.js">
+    <link rel="modulepreload" crossorigin href="./assets/refresh-cw-BihnsYRY.js">
+    <link rel="modulepreload" crossorigin href="./assets/tree-actions-C1niuGCI.js">
+    <link rel="modulepreload" crossorigin href="./assets/ellipsis-HzuwI-0E.js">
+    <link rel="modulepreload" crossorigin href="./assets/external-link-BiPpzChy.js">
+    <link rel="modulepreload" crossorigin href="./assets/package-Bh6oTnly.js">
+    <link rel="modulepreload" crossorigin href="./assets/terminal-Bk8l_Y5Q.js">
+    <link rel="modulepreload" crossorigin href="./assets/multi-map-Dyt-qqHB.js">
+    <link rel="modulepreload" crossorigin href="./assets/datasource-BogZ-WNy.js">
+    <link rel="modulepreload" crossorigin href="./assets/useRunCells-CgzcIASr.js">
+    <link rel="modulepreload" crossorigin href="./assets/RenderHTML-CaBHAguM.js">
+    <link rel="modulepreload" crossorigin href="./assets/kbd-BY6yDCM9.js">
+    <link rel="modulepreload" crossorigin href="./assets/error-entries-CPxBSEgV.js">
+    <link rel="modulepreload" crossorigin href="./assets/alert-D4hrJkEE.js">
+    <link rel="modulepreload" crossorigin href="./assets/useInstallPackage-DfOFvxcJ.js">
+    <link rel="modulepreload" crossorigin href="./assets/state-P-9rcRyb.js">
+    <link rel="modulepreload" crossorigin href="./assets/MarimoErrorOutput-DjItE1Hw.js">
+    <link rel="modulepreload" crossorigin href="./assets/spinner-mSpDhQjr.js">
+    <link rel="modulepreload" crossorigin href="./assets/en-US-DaWkDyqR.js">
+    <link rel="modulepreload" crossorigin href="./assets/isValid-BJuAEzD-.js">
+    <link rel="modulepreload" crossorigin href="./assets/dates-C4Dsal0e.js">
+    <link rel="modulepreload" crossorigin href="./assets/useDateFormatter-tmCCedT6.js">
+    <link rel="modulepreload" crossorigin href="./assets/micromark-factory-space-DpF9uukC.js">
+    <link rel="modulepreload" crossorigin href="./assets/chunk-7TTQLYRW-CMusWEwW.js">
+    <link rel="modulepreload" crossorigin href="./assets/LazyAnyLanguageCodeMirror-BILojvhx.js">
+    <link rel="modulepreload" crossorigin href="./assets/markdown-renderer-DzgJacpY.js">
+    <link rel="modulepreload" crossorigin href="./assets/defaultLocale-CNPGWpMu.js">
+    <link rel="modulepreload" crossorigin href="./assets/precisionRound-Bq_nmf5u.js">
+    <link rel="modulepreload" crossorigin href="./assets/defaultLocale-D5bOh7g6.js">
+    <link rel="modulepreload" crossorigin href="./assets/vega-loader.browser-rkCEl7-e.js">
+    <link rel="modulepreload" crossorigin href="./assets/tooltip-Dvfb7jX_.js">
+    <link rel="modulepreload" crossorigin href="./assets/react-icons.esm-Bk00LeT5.js">
+    <link rel="modulepreload" crossorigin href="./assets/extends-CvVTau-c.js">
+    <link rel="modulepreload" crossorigin href="./assets/objectWithoutPropertiesLoose-Do6ywDBO.js">
+    <link rel="modulepreload" crossorigin href="./assets/useIframeCapabilities-DDE5DsH_.js">
+    <link rel="modulepreload" crossorigin href="./assets/error-banner-BANU8Ey6.js">
+    <link rel="modulepreload" crossorigin href="./assets/utils-DfElfBpz.js">
+    <link rel="modulepreload" crossorigin href="./assets/formats-B7r5icML.js">
+    <link rel="modulepreload" crossorigin href="./assets/table-BlqJUGTJ.js">
+    <link rel="modulepreload" crossorigin href="./assets/react-resizable-panels.browser.esm-CBPhkuD1.js">
+    <link rel="modulepreload" crossorigin href="./assets/useStateForKey-C9MNFTF1.js">
+    <link rel="modulepreload" crossorigin href="./assets/JsonOutput-BkvT8nb6.js">
+    <link rel="modulepreload" crossorigin href="./assets/file-headphone-Dw3n4EW9.js">
+    <link rel="modulepreload" crossorigin href="./assets/semaphore-DDThflM1.js">
+    <link rel="stylesheet" crossorigin href="./assets/cells-0PFKL3SH.css">
+    <link rel="stylesheet" crossorigin href="./assets/markdown-renderer-DjIHoF9Z.css">
+    <link rel="stylesheet" crossorigin href="./assets/JsonOutput-wjAPD6xX.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-CPEJVejy.css">
+  <marimo-wasm hidden=""></marimo-wasm>
+    <script>
+        if (window.location.protocol === 'file:') {
+            alert('Warning: This file must be served by an HTTP server to function correctly.');
+        }
+    </script>
+    
+    <style>
+        #save-button {
+            display: none !important;
+        }
+        #filename-input {
+            display: none !important;
+        }
+    </style>
+    
+<script data-marimo="true">
+    Object.defineProperty(window, "__MARIMO_EXPORT_CONTEXT__", {
+        value: Object.freeze({
+            trusted: true,
+            notebookCode: "import marimo\n\n__generated_with = \"0.26.0\"\napp = marimo.App(width=\"medium\")\n\n\n@app.cell\nasync def _():\n    # pip install reportlab\n    import marimo as mo\n    import sys\n\n    # In the browser (WASM export) reportlab is not auto-installed. Pinned to 4.4.x\n    # because 4.5+ needs pillow\u003E=13, newer than the pillow Pyodide ships.\n    if sys.platform == \"emscripten\":\n        import micropip\n        _ = await micropip.install(\"reportlab==4.4.9\")\n    return (mo,)\n\n\n@app.cell\ndef _(mo):\n    # \u2500\u2500 Upload the JSON file with sender, client and payment details \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    # Kept out of the notebook so the page can be hosted without personal data.\n    config_upload = mo.ui.file(filetypes=[\".json\"], label=\"Upload invoice_config.json\")\n    config_upload\n    return (config_upload,)\n\n\n@app.cell\ndef _(config_upload, mo):\n    import json\n\n    mo.stop(not config_upload.value, mo.md(\"Upload the config file to continue.\"))\n    config = json.loads(config_upload.contents().decode(\"utf-8\"))\n\n    sender_name    = config[\"sender\"][\"name\"]\n    sender_id      = config[\"sender\"][\"id\"]\n    sender_address = config[\"sender\"][\"address\"]\n    sender_city    = config[\"sender\"][\"city\"]\n    sender_email   = config[\"sender\"][\"email\"]\n    sender_phone   = config[\"sender\"][\"phone\"]\n\n    payment_method = config[\"payment\"][\"method\"]\n    bank_name      = config[\"payment\"][\"bank_name\"]\n    account_name   = config[\"payment\"][\"account_name\"]\n    iban           = config[\"payment\"][\"iban\"]\n    swift          = config[\"payment\"][\"swift\"]\n    payment_notes  = config[\"payment\"][\"notes\"]\n\n    clients = config[\"clients\"]\n    return (\n        account_name,\n        bank_name,\n        clients,\n        iban,\n        payment_method,\n        payment_notes,\n        sender_address,\n        sender_city,\n        sender_email,\n        sender_id,\n        sender_name,\n        sender_phone,\n        swift,\n    )\n\n\n@app.cell\ndef _(clients, mo):\n    # \u2500\u2500 Invoice information \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n    import datetime\n\n    today = datetime.date.today()\n    invoice_number_input = mo.ui.text(label=\"Invoice number\", placeholder=\"F12026009\")\n    invoice_date_input   = mo.ui.date(label=\"Invoice date\", value=today)\n    due_date_input       = mo.ui.date(label=\"Due date\", value=today + datetime.timedelta(days=16))\n    num_hours_input      = mo.ui.number(label=\"Hours\", start=0, step=0.5, value=0)\n    company_input        = mo.ui.dropdown(options=list(clients), value=list(clients)[0], label=\"Client\")\n    mo.vstack([invoice_number_input, invoice_date_input, due_date_input, num_hours_input, company_input])\n    return (\n        company_input,\n        due_date_input,\n        invoice_date_input,\n        invoice_number_input,\n        num_hours_input,\n    )\n\n\n@app.cell\ndef _(\n    clients,\n    company_input,\n    due_date_input,\n    invoice_date_input,\n    invoice_number_input,\n    mo,\n    num_hours_input,\n):\n    # \u2500\u2500 Selected client and line items: list of (description, quantity, unit_price) \u2500\u2500\n    mo.stop(not invoice_number_input.value, mo.md(\"Enter an invoice number.\"))\n    invoice_number = invoice_number_input.value\n    invoice_date   = invoice_date_input.value.isoformat()\n    due_date       = due_date_input.value.isoformat()\n    num_hours      = num_hours_input.value\n    client   = clients[company_input.value]\n    currency = client[\"currency\"]\n    items = [\n        (client[\"description\"], num_hours, client[\"hourly_rate\"]),\n    ]\n    return client, currency, due_date, invoice_date, invoice_number, items\n\n\n@app.cell\ndef _(\n    account_name,\n    bank_name,\n    client,\n    currency,\n    due_date,\n    iban,\n    invoice_date,\n    invoice_number,\n    items,\n    mo,\n    payment_method,\n    payment_notes,\n    sender_address,\n    sender_city,\n    sender_email,\n    sender_id,\n    sender_name,\n    sender_phone,\n    swift,\n):\n    from reportlab.lib import colors as rl_colors\n    from reportlab.lib.pagesizes import letter\n    from reportlab.lib.styles import getSampleStyleSheet\n    from reportlab.lib.units import inch\n    from reportlab.platypus import SimpleDocTemplate, Table, TableStyle, Paragraph, Spacer\n    import io\n\n    def _make_pdf():\n        buf = io.BytesIO()\n        doc = SimpleDocTemplate(\n            buf, pagesize=letter,\n            leftMargin=0.75 * inch, rightMargin=0.75 * inch,\n            topMargin=0.75 * inch, bottomMargin=0.75 * inch,\n        )\n        base_styles = getSampleStyleSheet()\n        accent = rl_colors.HexColor(\"#2563EB\")\n        gray   = rl_colors.HexColor(\"#6B7280\")\n        stripe = rl_colors.HexColor(\"#F3F4F6\")\n\n        def fmt(amount):\n            return f\"{amount:,.2f} {currency}\" if currency == \"\u20ac\" else f\"{currency}{amount:,.2f}\"\n\n        def p(text, base=\"Normal\", **kw):\n            s = base_styles[base].clone(\"_s\")\n            for k, v in kw.items():\n                setattr(s, k, v)\n            return Paragraph(text, s)\n\n        story = []\n\n        # Header: sender name + INVOICE label\n        hdr = Table(\n            [[p(sender_name, \"Heading1\", fontSize=20, textColor=accent),\n              p(\"INVOICE\", \"Heading1\", fontSize=24, alignment=2, textColor=accent)]],\n            colWidths=[5.0 * inch, 2.0 * inch],\n        )\n        hdr.setStyle(TableStyle([(\"VALIGN\", (0, 0), (-1, -1), \"TOP\")]))\n        story += [hdr, Spacer(1, 0.1 * inch)]\n\n        # Sender sub-details + invoice meta\n        meta = Table(\n            [[\n                p(f\"{sender_id}\u003Cbr/\u003E{sender_address}\u003Cbr/\u003E{sender_city}\u003Cbr/\u003E{sender_email}\u003Cbr/\u003E{sender_phone}\",\n                  fontSize=9, textColor=gray),\n                p(f\"\u003Cb\u003EInvoice #:\u003C/b\u003E {invoice_number}\u003Cbr/\u003E\"\n                  f\"\u003Cb\u003EDate:\u003C/b\u003E      {invoice_date}\u003Cbr/\u003E\"\n                  f\"\u003Cb\u003EDue:\u003C/b\u003E       {due_date}\",\n                  fontSize=9, alignment=2),\n            ]],\n            colWidths=[5.0 * inch, 2.0 * inch],\n        )\n        meta.setStyle(TableStyle([(\"VALIGN\", (0, 0), (-1, -1), \"TOP\")]))\n        story += [meta, Spacer(1, 0.3 * inch)]\n\n        # Bill To\n        story += [\n            p(\"BILL TO\", fontSize=8, textColor=gray),\n            Spacer(1, 0.05 * inch),\n            p(f\"\u003Cb\u003E{client['name']}\u003C/b\u003E\u003Cbr/\u003E\"\n              f\"{client['address']}\u003Cbr/\u003E{client['city']}\u003Cbr/\u003E{client['email']}\",\n              fontSize=10),\n            Spacer(1, 0.3 * inch),\n        ]\n\n        # Line items table\n        subtotal = sum(q * price for _, q, price in items)\n        tax_rate = 0.0   # set to e.g. 0.08 for 8% tax\n        tax      = subtotal * tax_rate\n        total    = subtotal + tax\n\n        rows = [[\"Description\", \"Qty\", \"Hourly Rate\", \"Amount\"]]\n        for desc, qty, price in items:\n            rows.append([\n                desc, f\"{qty:g}\",\n                fmt(price),\n                fmt(qty * price),\n            ])\n\n        ts = [\n            (\"BACKGROUND\",    (0, 0), (-1, 0),  accent),\n            (\"TEXTCOLOR\",     (0, 0), (-1, 0),  rl_colors.white),\n            (\"FONTNAME\",      (0, 0), (-1, 0),  \"Helvetica-Bold\"),\n            (\"ALIGN\",         (1, 0), (-1, -1), \"RIGHT\"),\n            (\"FONTSIZE\",      (0, 0), (-1, -1), 9),\n            (\"TOPPADDING\",    (0, 0), (-1, -1), 6),\n            (\"BOTTOMPADDING\", (0, 0), (-1, -1), 6),\n            (\"LEFTPADDING\",   (0, 0), (-1, -1), 8),\n            (\"RIGHTPADDING\",  (0, 0), (-1, -1), 8),\n            (\"LINEBELOW\",     (0, 0), (-1, -1), 0.5, rl_colors.HexColor(\"#E5E7EB\")),\n        ]\n        for i in range(1, len(rows)):\n            if i % 2 == 0:\n                ts.append((\"BACKGROUND\", (0, i), (-1, i), stripe))\n\n        item_tbl = Table(rows, colWidths=[3.2 * inch, 0.6 * inch, 1.1 * inch, 1.1 * inch])\n        item_tbl.setStyle(TableStyle(ts))\n        story += [item_tbl, Spacer(1, 0.15 * inch)]\n\n        # Totals block\n        totals_rows = [[\"Subtotal\", fmt(subtotal)]]\n        if tax_rate:\n            totals_rows.append([f\"Tax ({tax_rate * 100:.0f}%)\", fmt(tax)])\n        totals_rows.append([\"Total Due\", fmt(total)])\n\n        totals_tbl = Table(totals_rows, colWidths=[1.5 * inch, 1.1 * inch], hAlign=\"RIGHT\")\n        totals_tbl.setStyle(TableStyle([\n            (\"ALIGN\",        (0, 0), (-1, -1), \"RIGHT\"),\n            (\"FONTSIZE\",     (0, 0), (-1, -1), 9),\n            (\"TOPPADDING\",   (0, 0), (-1, -1), 4),\n            (\"BOTTOMPADDING\",(0, 0), (-1, -1), 4),\n            (\"LINEABOVE\",    (0, -1), (-1, -1), 1, accent),\n            (\"FONTNAME\",     (0, -1), (-1, -1), \"Helvetica-Bold\"),\n            (\"TEXTCOLOR\",    (0, -1), (-1, -1), accent),\n        ]))\n        story += [totals_tbl, Spacer(1, 0.2 * inch)]\n\n        # VAT exemption note\n        story += [\n            p(\"Operaci\u00f3n no sujeta a IVA por aplicaci\u00f3n de los art\u00edculos 68-70 de la Ley 37/1992\",\n              fontSize=8, textColor=gray),\n            Spacer(1, 0.3 * inch),\n        ]\n\n        # Payment instructions\n        story += [\n            p(\"PAYMENT INSTRUCTIONS\", fontSize=8, textColor=gray),\n            Spacer(1, 0.05 * inch),\n            p(f\"\u003Cb\u003EMethod:\u003C/b\u003E       {payment_method}\u003Cbr/\u003E\"\n              f\"\u003Cb\u003EBank:\u003C/b\u003E         {bank_name}\u003Cbr/\u003E\"\n              f\"\u003Cb\u003EAccount Name:\u003C/b\u003E {account_name}\u003Cbr/\u003E\"\n              f\"\u003Cb\u003EIBAN:\u003C/b\u003E         {iban}\u003Cbr/\u003E\"\n              f\"\u003Cb\u003ESWIFT:\u003C/b\u003E        {swift}\",\n              fontSize=9),\n            Spacer(1, 0.1 * inch),\n            p(payment_notes, fontSize=9, textColor=gray),\n        ]\n\n        doc.build(story)\n        return buf.getvalue()\n\n    download = mo.download(\n        data=_make_pdf(),\n        filename=f\"{invoice_number}.pdf\",\n        mimetype=\"application/pdf\",\n    )\n    return (download,)\n\n\n@app.cell\ndef _(download):\n    download\n\n\nif __name__ == \"__main__\":\n    app.run()\n",
+        }),
+        writable: false,
+        configurable: false,
+    });
+</script>
+<marimo-code hidden="">import%20marimo%0A%0A__generated_with%20%3D%20%220.26.0%22%0Aapp%20%3D%20marimo.App(width%3D%22medium%22)%0A%0A%0A%40app.cell%0Aasync%20def%20_()%3A%0A%20%20%20%20%23%20pip%20install%20reportlab%0A%20%20%20%20import%20marimo%20as%20mo%0A%20%20%20%20import%20sys%0A%0A%20%20%20%20%23%20In%20the%20browser%20(WASM%20export)%20reportlab%20is%20not%20auto-installed.%20Pinned%20to%204.4.x%0A%20%20%20%20%23%20because%204.5%2B%20needs%20pillow%3E%3D13%2C%20newer%20than%20the%20pillow%20Pyodide%20ships.%0A%20%20%20%20if%20sys.platform%20%3D%3D%20%22emscripten%22%3A%0A%20%20%20%20%20%20%20%20import%20micropip%0A%20%20%20%20%20%20%20%20_%20%3D%20await%20micropip.install(%22reportlab%3D%3D4.4.9%22)%0A%20%20%20%20return%20(mo%2C)%0A%0A%0A%40app.cell%0Adef%20_(mo)%3A%0A%20%20%20%20%23%20%E2%94%80%E2%94%80%20Upload%20the%20JSON%20file%20with%20sender%2C%20client%20and%20payment%20details%20%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%0A%20%20%20%20%23%20Kept%20out%20of%20the%20notebook%20so%20the%20page%20can%20be%20hosted%20without%20personal%20data.%0A%20%20%20%20config_upload%20%3D%20mo.ui.file(filetypes%3D%5B%22.json%22%5D%2C%20label%3D%22Upload%20invoice_config.json%22)%0A%20%20%20%20config_upload%0A%20%20%20%20return%20(config_upload%2C)%0A%0A%0A%40app.cell%0Adef%20_(config_upload%2C%20mo)%3A%0A%20%20%20%20import%20json%0A%0A%20%20%20%20mo.stop(not%20config_upload.value%2C%20mo.md(%22Upload%20the%20config%20file%20to%20continue.%22))%0A%20%20%20%20config%20%3D%20json.loads(config_upload.contents().decode(%22utf-8%22))%0A%0A%20%20%20%20sender_name%20%20%20%20%3D%20config%5B%22sender%22%5D%5B%22name%22%5D%0A%20%20%20%20sender_id%20%20%20%20%20%20%3D%20config%5B%22sender%22%5D%5B%22id%22%5D%0A%20%20%20%20sender_address%20%3D%20config%5B%22sender%22%5D%5B%22address%22%5D%0A%20%20%20%20sender_city%20%20%20%20%3D%20config%5B%22sender%22%5D%5B%22city%22%5D%0A%20%20%20%20sender_email%20%20%20%3D%20config%5B%22sender%22%5D%5B%22email%22%5D%0A%20%20%20%20sender_phone%20%20%20%3D%20config%5B%22sender%22%5D%5B%22phone%22%5D%0A%0A%20%20%20%20payment_method%20%3D%20config%5B%22payment%22%5D%5B%22method%22%5D%0A%20%20%20%20bank_name%20%20%20%20%20%20%3D%20config%5B%22payment%22%5D%5B%22bank_name%22%5D%0A%20%20%20%20account_name%20%20%20%3D%20config%5B%22payment%22%5D%5B%22account_name%22%5D%0A%20%20%20%20iban%20%20%20%20%20%20%20%20%20%20%20%3D%20config%5B%22payment%22%5D%5B%22iban%22%5D%0A%20%20%20%20swift%20%20%20%20%20%20%20%20%20%20%3D%20config%5B%22payment%22%5D%5B%22swift%22%5D%0A%20%20%20%20payment_notes%20%20%3D%20config%5B%22payment%22%5D%5B%22notes%22%5D%0A%0A%20%20%20%20clients%20%3D%20config%5B%22clients%22%5D%0A%20%20%20%20return%20(%0A%20%20%20%20%20%20%20%20account_name%2C%0A%20%20%20%20%20%20%20%20bank_name%2C%0A%20%20%20%20%20%20%20%20clients%2C%0A%20%20%20%20%20%20%20%20iban%2C%0A%20%20%20%20%20%20%20%20payment_method%2C%0A%20%20%20%20%20%20%20%20payment_notes%2C%0A%20%20%20%20%20%20%20%20sender_address%2C%0A%20%20%20%20%20%20%20%20sender_city%2C%0A%20%20%20%20%20%20%20%20sender_email%2C%0A%20%20%20%20%20%20%20%20sender_id%2C%0A%20%20%20%20%20%20%20%20sender_name%2C%0A%20%20%20%20%20%20%20%20sender_phone%2C%0A%20%20%20%20%20%20%20%20swift%2C%0A%20%20%20%20)%0A%0A%0A%40app.cell%0Adef%20_(clients%2C%20mo)%3A%0A%20%20%20%20%23%20%E2%94%80%E2%94%80%20Invoice%20information%20%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%E2%94%80%0A%20%20%20%20import%20datetime%0A%0A%20%20%20%20today%20%3D%20datetime.date.today()%0A%20%20%20%20invoice_number_input%20%3D%20mo.ui.text(label%3D%22Invoice%20number%22%2C%20placeholder%3D%22F12026009%22)%0A%20%20%20%20invoice_date_input%20%20%20%3D%20mo.ui.date(label%3D%22Invoice%20date%22%2C%20value%3Dtoday)%0A%20%20%20%20due_date_input%20%20%20%20%20%20%20%3D%20mo.ui.date(label%3D%22Due%20date%22%2C%20value%3Dtoday%20%2B%20datetime.timedelta(days%3D16))%0A%20%20%20%20num_hours_input%20%20%20%20%20%20%3D%20mo.ui.number(label%3D%22Hours%22%2C%20start%3D0%2C%20step%3D0.5%2C%20value%3D0)%0A%20%20%20%20company_input%20%20%20%20%20%20%20%20%3D%20mo.ui.dropdown(options%3Dlist(clients)%2C%20value%3Dlist(clients)%5B0%5D%2C%20label%3D%22Client%22)%0A%20%20%20%20mo.vstack(%5Binvoice_number_input%2C%20invoice_date_input%2C%20due_date_input%2C%20num_hours_input%2C%20company_input%5D)%0A%20%20%20%20return%20(%0A%20%20%20%20%20%20%20%20company_input%2C%0A%20%20%20%20%20%20%20%20due_date_input%2C%0A%20%20%20%20%20%20%20%20invoice_date_input%2C%0A%20%20%20%20%20%20%20%20invoice_number_input%2C%0A%20%20%20%20%20%20%20%20num_hours_input%2C%0A%20%20%20%20)%0A%0A%0A%40app.cell%0Adef%20_(%0A%20%20%20%20clients%2C%0A%20%20%20%20company_input%2C%0A%20%20%20%20due_date_input%2C%0A%20%20%20%20invoice_date_input%2C%0A%20%20%20%20invoice_number_input%2C%0A%20%20%20%20mo%2C%0A%20%20%20%20num_hours_input%2C%0A)%3A%0A%20%20%20%20%23%20%E2%94%80%E2%94%80%20Selected%20client%20and%20line%20items%3A%20list%20of%20(description%2C%20quantity%2C%20unit_price)%20%E2%94%80%E2%94%80%0A%20%20%20%20mo.stop(not%20invoice_number_input.value%2C%20mo.md(%22Enter%20an%20invoice%20number.%22))%0A%20%20%20%20invoice_number%20%3D%20invoice_number_input.value%0A%20%20%20%20invoice_date%20%20%20%3D%20invoice_date_input.value.isoformat()%0A%20%20%20%20due_date%20%20%20%20%20%20%20%3D%20due_date_input.value.isoformat()%0A%20%20%20%20num_hours%20%20%20%20%20%20%3D%20num_hours_input.value%0A%20%20%20%20client%20%20%20%3D%20clients%5Bcompany_input.value%5D%0A%20%20%20%20currency%20%3D%20client%5B%22currency%22%5D%0A%20%20%20%20items%20%3D%20%5B%0A%20%20%20%20%20%20%20%20(client%5B%22description%22%5D%2C%20num_hours%2C%20client%5B%22hourly_rate%22%5D)%2C%0A%20%20%20%20%5D%0A%20%20%20%20return%20client%2C%20currency%2C%20due_date%2C%20invoice_date%2C%20invoice_number%2C%20items%0A%0A%0A%40app.cell%0Adef%20_(%0A%20%20%20%20account_name%2C%0A%20%20%20%20bank_name%2C%0A%20%20%20%20client%2C%0A%20%20%20%20currency%2C%0A%20%20%20%20due_date%2C%0A%20%20%20%20iban%2C%0A%20%20%20%20invoice_date%2C%0A%20%20%20%20invoice_number%2C%0A%20%20%20%20items%2C%0A%20%20%20%20mo%2C%0A%20%20%20%20payment_method%2C%0A%20%20%20%20payment_notes%2C%0A%20%20%20%20sender_address%2C%0A%20%20%20%20sender_city%2C%0A%20%20%20%20sender_email%2C%0A%20%20%20%20sender_id%2C%0A%20%20%20%20sender_name%2C%0A%20%20%20%20sender_phone%2C%0A%20%20%20%20swift%2C%0A)%3A%0A%20%20%20%20from%20reportlab.lib%20import%20colors%20as%20rl_colors%0A%20%20%20%20from%20reportlab.lib.pagesizes%20import%20letter%0A%20%20%20%20from%20reportlab.lib.styles%20import%20getSampleStyleSheet%0A%20%20%20%20from%20reportlab.lib.units%20import%20inch%0A%20%20%20%20from%20reportlab.platypus%20import%20SimpleDocTemplate%2C%20Table%2C%20TableStyle%2C%20Paragraph%2C%20Spacer%0A%20%20%20%20import%20io%0A%0A%20%20%20%20def%20_make_pdf()%3A%0A%20%20%20%20%20%20%20%20buf%20%3D%20io.BytesIO()%0A%20%20%20%20%20%20%20%20doc%20%3D%20SimpleDocTemplate(%0A%20%20%20%20%20%20%20%20%20%20%20%20buf%2C%20pagesize%3Dletter%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20leftMargin%3D0.75%20*%20inch%2C%20rightMargin%3D0.75%20*%20inch%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20topMargin%3D0.75%20*%20inch%2C%20bottomMargin%3D0.75%20*%20inch%2C%0A%20%20%20%20%20%20%20%20)%0A%20%20%20%20%20%20%20%20base_styles%20%3D%20getSampleStyleSheet()%0A%20%20%20%20%20%20%20%20accent%20%3D%20rl_colors.HexColor(%22%232563EB%22)%0A%20%20%20%20%20%20%20%20gray%20%20%20%3D%20rl_colors.HexColor(%22%236B7280%22)%0A%20%20%20%20%20%20%20%20stripe%20%3D%20rl_colors.HexColor(%22%23F3F4F6%22)%0A%0A%20%20%20%20%20%20%20%20def%20fmt(amount)%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20return%20f%22%7Bamount%3A%2C.2f%7D%20%7Bcurrency%7D%22%20if%20currency%20%3D%3D%20%22%E2%82%AC%22%20else%20f%22%7Bcurrency%7D%7Bamount%3A%2C.2f%7D%22%0A%0A%20%20%20%20%20%20%20%20def%20p(text%2C%20base%3D%22Normal%22%2C%20**kw)%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20s%20%3D%20base_styles%5Bbase%5D.clone(%22_s%22)%0A%20%20%20%20%20%20%20%20%20%20%20%20for%20k%2C%20v%20in%20kw.items()%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20setattr(s%2C%20k%2C%20v)%0A%20%20%20%20%20%20%20%20%20%20%20%20return%20Paragraph(text%2C%20s)%0A%0A%20%20%20%20%20%20%20%20story%20%3D%20%5B%5D%0A%0A%20%20%20%20%20%20%20%20%23%20Header%3A%20sender%20name%20%2B%20INVOICE%20label%0A%20%20%20%20%20%20%20%20hdr%20%3D%20Table(%0A%20%20%20%20%20%20%20%20%20%20%20%20%5B%5Bp(sender_name%2C%20%22Heading1%22%2C%20fontSize%3D20%2C%20textColor%3Daccent)%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20p(%22INVOICE%22%2C%20%22Heading1%22%2C%20fontSize%3D24%2C%20alignment%3D2%2C%20textColor%3Daccent)%5D%5D%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20colWidths%3D%5B5.0%20*%20inch%2C%202.0%20*%20inch%5D%2C%0A%20%20%20%20%20%20%20%20)%0A%20%20%20%20%20%20%20%20hdr.setStyle(TableStyle(%5B(%22VALIGN%22%2C%20(0%2C%200)%2C%20(-1%2C%20-1)%2C%20%22TOP%22)%5D))%0A%20%20%20%20%20%20%20%20story%20%2B%3D%20%5Bhdr%2C%20Spacer(1%2C%200.1%20*%20inch)%5D%0A%0A%20%20%20%20%20%20%20%20%23%20Sender%20sub-details%20%2B%20invoice%20meta%0A%20%20%20%20%20%20%20%20meta%20%3D%20Table(%0A%20%20%20%20%20%20%20%20%20%20%20%20%5B%5B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20p(f%22%7Bsender_id%7D%3Cbr%2F%3E%7Bsender_address%7D%3Cbr%2F%3E%7Bsender_city%7D%3Cbr%2F%3E%7Bsender_email%7D%3Cbr%2F%3E%7Bsender_phone%7D%22%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20fontSize%3D9%2C%20textColor%3Dgray)%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20p(f%22%3Cb%3EInvoice%20%23%3A%3C%2Fb%3E%20%7Binvoice_number%7D%3Cbr%2F%3E%22%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20f%22%3Cb%3EDate%3A%3C%2Fb%3E%20%20%20%20%20%20%7Binvoice_date%7D%3Cbr%2F%3E%22%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20f%22%3Cb%3EDue%3A%3C%2Fb%3E%20%20%20%20%20%20%20%7Bdue_date%7D%22%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20fontSize%3D9%2C%20alignment%3D2)%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%5D%5D%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20colWidths%3D%5B5.0%20*%20inch%2C%202.0%20*%20inch%5D%2C%0A%20%20%20%20%20%20%20%20)%0A%20%20%20%20%20%20%20%20meta.setStyle(TableStyle(%5B(%22VALIGN%22%2C%20(0%2C%200)%2C%20(-1%2C%20-1)%2C%20%22TOP%22)%5D))%0A%20%20%20%20%20%20%20%20story%20%2B%3D%20%5Bmeta%2C%20Spacer(1%2C%200.3%20*%20inch)%5D%0A%0A%20%20%20%20%20%20%20%20%23%20Bill%20To%0A%20%20%20%20%20%20%20%20story%20%2B%3D%20%5B%0A%20%20%20%20%20%20%20%20%20%20%20%20p(%22BILL%20TO%22%2C%20fontSize%3D8%2C%20textColor%3Dgray)%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20Spacer(1%2C%200.05%20*%20inch)%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20p(f%22%3Cb%3E%7Bclient%5B'name'%5D%7D%3C%2Fb%3E%3Cbr%2F%3E%22%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20f%22%7Bclient%5B'address'%5D%7D%3Cbr%2F%3E%7Bclient%5B'city'%5D%7D%3Cbr%2F%3E%7Bclient%5B'email'%5D%7D%22%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20fontSize%3D10)%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20Spacer(1%2C%200.3%20*%20inch)%2C%0A%20%20%20%20%20%20%20%20%5D%0A%0A%20%20%20%20%20%20%20%20%23%20Line%20items%20table%0A%20%20%20%20%20%20%20%20subtotal%20%3D%20sum(q%20*%20price%20for%20_%2C%20q%2C%20price%20in%20items)%0A%20%20%20%20%20%20%20%20tax_rate%20%3D%200.0%20%20%20%23%20set%20to%20e.g.%200.08%20for%208%25%20tax%0A%20%20%20%20%20%20%20%20tax%20%20%20%20%20%20%3D%20subtotal%20*%20tax_rate%0A%20%20%20%20%20%20%20%20total%20%20%20%20%3D%20subtotal%20%2B%20tax%0A%0A%20%20%20%20%20%20%20%20rows%20%3D%20%5B%5B%22Description%22%2C%20%22Qty%22%2C%20%22Hourly%20Rate%22%2C%20%22Amount%22%5D%5D%0A%20%20%20%20%20%20%20%20for%20desc%2C%20qty%2C%20price%20in%20items%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20rows.append(%5B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20desc%2C%20f%22%7Bqty%3Ag%7D%22%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20fmt(price)%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20fmt(qty%20*%20price)%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%5D)%0A%0A%20%20%20%20%20%20%20%20ts%20%3D%20%5B%0A%20%20%20%20%20%20%20%20%20%20%20%20(%22BACKGROUND%22%2C%20%20%20%20(0%2C%200)%2C%20(-1%2C%200)%2C%20%20accent)%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20(%22TEXTCOLOR%22%2C%20%20%20%20%20(0%2C%200)%2C%20(-1%2C%200)%2C%20%20rl_colors.white)%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20(%22FONTNAME%22%2C%20%20%20%20%20%20(0%2C%200)%2C%20(-1%2C%200)%2C%20%20%22Helvetica-Bold%22)%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20(%22ALIGN%22%2C%20%20%20%20%20%20%20%20%20(1%2C%200)%2C%20(-1%2C%20-1)%2C%20%22RIGHT%22)%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20(%22FONTSIZE%22%2C%20%20%20%20%20%20(0%2C%200)%2C%20(-1%2C%20-1)%2C%209)%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20(%22TOPPADDING%22%2C%20%20%20%20(0%2C%200)%2C%20(-1%2C%20-1)%2C%206)%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20(%22BOTTOMPADDING%22%2C%20(0%2C%200)%2C%20(-1%2C%20-1)%2C%206)%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20(%22LEFTPADDING%22%2C%20%20%20(0%2C%200)%2C%20(-1%2C%20-1)%2C%208)%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20(%22RIGHTPADDING%22%2C%20%20(0%2C%200)%2C%20(-1%2C%20-1)%2C%208)%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20(%22LINEBELOW%22%2C%20%20%20%20%20(0%2C%200)%2C%20(-1%2C%20-1)%2C%200.5%2C%20rl_colors.HexColor(%22%23E5E7EB%22))%2C%0A%20%20%20%20%20%20%20%20%5D%0A%20%20%20%20%20%20%20%20for%20i%20in%20range(1%2C%20len(rows))%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20if%20i%20%25%202%20%3D%3D%200%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20ts.append((%22BACKGROUND%22%2C%20(0%2C%20i)%2C%20(-1%2C%20i)%2C%20stripe))%0A%0A%20%20%20%20%20%20%20%20item_tbl%20%3D%20Table(rows%2C%20colWidths%3D%5B3.2%20*%20inch%2C%200.6%20*%20inch%2C%201.1%20*%20inch%2C%201.1%20*%20inch%5D)%0A%20%20%20%20%20%20%20%20item_tbl.setStyle(TableStyle(ts))%0A%20%20%20%20%20%20%20%20story%20%2B%3D%20%5Bitem_tbl%2C%20Spacer(1%2C%200.15%20*%20inch)%5D%0A%0A%20%20%20%20%20%20%20%20%23%20Totals%20block%0A%20%20%20%20%20%20%20%20totals_rows%20%3D%20%5B%5B%22Subtotal%22%2C%20fmt(subtotal)%5D%5D%0A%20%20%20%20%20%20%20%20if%20tax_rate%3A%0A%20%20%20%20%20%20%20%20%20%20%20%20totals_rows.append(%5Bf%22Tax%20(%7Btax_rate%20*%20100%3A.0f%7D%25)%22%2C%20fmt(tax)%5D)%0A%20%20%20%20%20%20%20%20totals_rows.append(%5B%22Total%20Due%22%2C%20fmt(total)%5D)%0A%0A%20%20%20%20%20%20%20%20totals_tbl%20%3D%20Table(totals_rows%2C%20colWidths%3D%5B1.5%20*%20inch%2C%201.1%20*%20inch%5D%2C%20hAlign%3D%22RIGHT%22)%0A%20%20%20%20%20%20%20%20totals_tbl.setStyle(TableStyle(%5B%0A%20%20%20%20%20%20%20%20%20%20%20%20(%22ALIGN%22%2C%20%20%20%20%20%20%20%20(0%2C%200)%2C%20(-1%2C%20-1)%2C%20%22RIGHT%22)%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20(%22FONTSIZE%22%2C%20%20%20%20%20(0%2C%200)%2C%20(-1%2C%20-1)%2C%209)%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20(%22TOPPADDING%22%2C%20%20%20(0%2C%200)%2C%20(-1%2C%20-1)%2C%204)%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20(%22BOTTOMPADDING%22%2C(0%2C%200)%2C%20(-1%2C%20-1)%2C%204)%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20(%22LINEABOVE%22%2C%20%20%20%20(0%2C%20-1)%2C%20(-1%2C%20-1)%2C%201%2C%20accent)%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20(%22FONTNAME%22%2C%20%20%20%20%20(0%2C%20-1)%2C%20(-1%2C%20-1)%2C%20%22Helvetica-Bold%22)%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20(%22TEXTCOLOR%22%2C%20%20%20%20(0%2C%20-1)%2C%20(-1%2C%20-1)%2C%20accent)%2C%0A%20%20%20%20%20%20%20%20%5D))%0A%20%20%20%20%20%20%20%20story%20%2B%3D%20%5Btotals_tbl%2C%20Spacer(1%2C%200.2%20*%20inch)%5D%0A%0A%20%20%20%20%20%20%20%20%23%20VAT%20exemption%20note%0A%20%20%20%20%20%20%20%20story%20%2B%3D%20%5B%0A%20%20%20%20%20%20%20%20%20%20%20%20p(%22Operaci%C3%B3n%20no%20sujeta%20a%20IVA%20por%20aplicaci%C3%B3n%20de%20los%20art%C3%ADculos%2068-70%20de%20la%20Ley%2037%2F1992%22%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20fontSize%3D8%2C%20textColor%3Dgray)%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20Spacer(1%2C%200.3%20*%20inch)%2C%0A%20%20%20%20%20%20%20%20%5D%0A%0A%20%20%20%20%20%20%20%20%23%20Payment%20instructions%0A%20%20%20%20%20%20%20%20story%20%2B%3D%20%5B%0A%20%20%20%20%20%20%20%20%20%20%20%20p(%22PAYMENT%20INSTRUCTIONS%22%2C%20fontSize%3D8%2C%20textColor%3Dgray)%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20Spacer(1%2C%200.05%20*%20inch)%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20p(f%22%3Cb%3EMethod%3A%3C%2Fb%3E%20%20%20%20%20%20%20%7Bpayment_method%7D%3Cbr%2F%3E%22%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20f%22%3Cb%3EBank%3A%3C%2Fb%3E%20%20%20%20%20%20%20%20%20%7Bbank_name%7D%3Cbr%2F%3E%22%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20f%22%3Cb%3EAccount%20Name%3A%3C%2Fb%3E%20%7Baccount_name%7D%3Cbr%2F%3E%22%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20f%22%3Cb%3EIBAN%3A%3C%2Fb%3E%20%20%20%20%20%20%20%20%20%7Biban%7D%3Cbr%2F%3E%22%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20f%22%3Cb%3ESWIFT%3A%3C%2Fb%3E%20%20%20%20%20%20%20%20%7Bswift%7D%22%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20fontSize%3D9)%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20Spacer(1%2C%200.1%20*%20inch)%2C%0A%20%20%20%20%20%20%20%20%20%20%20%20p(payment_notes%2C%20fontSize%3D9%2C%20textColor%3Dgray)%2C%0A%20%20%20%20%20%20%20%20%5D%0A%0A%20%20%20%20%20%20%20%20doc.build(story)%0A%20%20%20%20%20%20%20%20return%20buf.getvalue()%0A%0A%20%20%20%20download%20%3D%20mo.download(%0A%20%20%20%20%20%20%20%20data%3D_make_pdf()%2C%0A%20%20%20%20%20%20%20%20filename%3Df%22%7Binvoice_number%7D.pdf%22%2C%0A%20%20%20%20%20%20%20%20mimetype%3D%22application%2Fpdf%22%2C%0A%20%20%20%20)%0A%20%20%20%20return%20(download%2C)%0A%0A%0A%40app.cell%0Adef%20_(download)%3A%0A%20%20%20%20download%0A%0A%0Aif%20__name__%20%3D%3D%20%22__main__%22%3A%0A%20%20%20%20app.run()%0A</marimo-code></head>
+  <body>
+    <div id="root"></div>
+    <script data-marimo="true">
+      Object.defineProperty(window, "__MARIMO_MOUNT_CONFIG__", {
+        value: Object.freeze({
+            "filename": "notebook.py",
+            "cwd": "",
+            "lspWorkspace": null,
+            "mode": "read",
+            "version": "0.26.0",
+            "serverToken": "unused",
+            "config": {"cache": {"loader": "lazy", "store": null, "verification": "off"}, "datasources": {}, "diagnostics": {"sql_linter": true}, "display": {"cell_output": "below", "code_editor_font_size": 14, "code_lens": true, "dataframes": "rich", "default_table_max_columns": 50, "default_table_page_size": 10, "default_width": "medium", "reference_highlighting": true, "theme": "light"}, "experimental": {"debugger": false, "execution_type": "relaxed", "isolate_apps": false, "line_timing": false}, "file_browser": null, "formatting": {"infer_types": "off", "line_length": 79}, "keymap": {"overrides": {}, "preset": "default"}, "language_servers": {"pylsp": {"enable_flake8": false, "enable_mypy": true, "enable_pydocstyle": false, "enable_pyflakes": false, "enable_pylint": false, "enable_ruff": true, "enabled": false}}, "lint": {"ignore": [], "select": []}, "package_management": {"manager": "pip"}, "runtime": {"auto_instantiate": false, "auto_reload": "off", "cache_cells": false, "default_auto_download": [], "default_csv_encoding": "utf-8", "default_sql_output": "auto", "on_cell_change": "autorun", "output_max_bytes": 8000000, "pin_modules": true, "pythonpath": [], "reactive_tests": true, "serve_cached_sessions_in_apps": false, "show_tracebacks": false, "std_stream_max_bytes": 1000000, "watcher_on_save": "lazy"}, "save": {"autosave": "off", "autosave_delay": 1000, "format_on_save": false}, "server": {"allow_origins": [], "base_url": "", "browser": "default", "disable_file_downloads": false, "follow_symlink": false, "headless": false, "host": "127.0.0.1", "include_code": false, "port": null, "proxy": null, "redirect_console_to_browser": false, "session_cookie_partitioned": false, "session_cookie_secure": false, "session_secret": null, "skew_protection": true, "skip_update_check": false, "timeout": null, "token_password": null, "token_password_file": null, "watch": false}, "sharing": null, "signing": {"private_key_path": null, "trusted_signers": {}}, "snippets": {"custom_paths": [], "include_default_snippets": true}, "venv": {"path": null, "writable": false}},
+            "configOverrides": {},
+            "appConfig": {"sql_output": "auto", "width": "medium"},
+            "layout": null,
+            "view": {"showAppCode": false},
+            "notebook": null,
+            "session": null,
+            "runtimeConfig": null,
+            "pairConfig": {"command": "uvx marimo@latest", "hostEnabled": false, "templates": {"notebook": "Notebook: {notebook} (use --notebook for execution)\n", "prompt": "Pair with me on this running marimo notebook.\n\nURL: {url}\n{notebook}{session}\nRun `{command} pair --help` first.\nUse `{command}` for all marimo commands.{authentication}", "session": "Session: {session}\n", "token": "\n\nFor explicit server authentication, set `export MARIMO_TOKEN={token}` in the shell that runs marimo.", "token_file": "\n\nFor explicit server authentication, pass `--token-file {token_file}`."}}
+        }),
+        writable: false,
+        configurable: false,
+      });
+    </script>
+  </body>
+</html>

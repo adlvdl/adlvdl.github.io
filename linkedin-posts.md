@@ -1,3 +1,16 @@
+2026-11-08
+The OpenADMET CYP challenge is over, the test labels are out, and the last blog post of the series explains why CYP2D6 beat me.
+
+I finished in the middle of the field: rank 53 of 103 on regression and rank 44 of 62 on TDI. Three things I added after the interim board each helped on the final labels: blending decorrelated models, adding a model trained on public data, and training against the credible interval that ST-RAE scores. Cross-validation ranked those steps correctly, which I am glad about.
+
+CYP2D6 barely moved, and the test labels explain why. Training labels exist only for hits, so every training pIC50 is a hit's. The test set was built from analogs of hits for the other isoforms, and every compound was measured on CYP2D6. 65% of the CYP2D6 test labels sit below pIC50 4, against 9% in training. My predictions were compressed into a narrow range and missed the potent compounds by 1.2 to 1.9 log units. Cross-validation could not have shown me this, because it only scores hits.
+
+The part that stings: the training release included a single-concentration screen with the inactives recorded. I tried it early, cross-validation rejected it, and I concluded it was a weak lever. A plain LightGBM trained on it separates CYP2D6 actives from inactives better than my whole ensemble (AUC 0.815 against 0.765). I should have expected the shift in the test labels and overruled the CV results.
+
+Full post, with the code and every figure: https://www.delavega.ai/posts/2026_11_08_cyp_phase2.html
+
+If you scored well on CYP2D6, did you use the screen data, a different prior for the assay floor, or something else? I would like to know.
+
 2026-10-20
 The first blog post on my OpenADMET CYP challenge work is finally out, almost a month after the interim deadline. Writing it up properly took longer than I planned, with EuroQSAR in the middle, and it is a long one.
 
