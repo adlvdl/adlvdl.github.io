@@ -1101,7 +1101,7 @@ p  { margin-bottom: 1rem; color: var(--text-2); }
 
 .clients-logos {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: center;
   gap: 5rem;
   line-height: 0;
@@ -1133,13 +1133,27 @@ p  { margin-bottom: 1rem; color: var(--text-2); }
 
 .client-logo--light {
   height: 26px;
+  filter: grayscale(1);
+  opacity: 0.65;
 }
+
+/* Kymera artwork has padding around a small wordmark; scale up to match */
+.client-logo--kymera {
+  height: 38px;
+  filter: grayscale(1);
+  opacity: 0.7;
+}
+
+/* Kymera ships transparent per-theme artwork, greyed to match the other logos */
+.client-logo--on-dark { display: none; }
+[data-theme="dark"] .client-logo--on-light { display: none; }
+[data-theme="dark"] .client-logo--on-dark { display: block; }
 
 /* knock out white background (light logos on dark bg) */
 [data-theme="dark"] .client-logo--light {
   mix-blend-mode: screen;
-  filter: invert(1);
-  opacity: 0.75;
+  filter: invert(1) grayscale(1);
+  opacity: 0.65;
 }
 
 /* knock out black background (dark logos on light bg) */
